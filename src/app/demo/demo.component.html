@@ -1,0 +1,108 @@
+<div class="container">
+  <header class="demo-header">
+    <h1>UAE Design System + Telerik POC</h1>
+    <p>
+      This demonstration showcases Telerik Kendo UI components styled with the UAE Government
+      Design System tokens (colors, typography, and layout specifications).
+    </p>
+  </header>
+
+  <kendo-tabstrip>
+    <kendo-tabstrip-tab title="Buttons" [selected]="true">
+      <ng-template kendoTabContent>
+        <section class="demo-section">
+          <h2>Button components</h2>
+          <p>Telerik buttons styled with UAE Design System colors</p>
+
+          <div class="button-group">
+            <button kendoButton themeColor="primary">Primary (AE Gold)</button>
+            <button kendoButton themeColor="secondary">Secondary (Tech Blue)</button>
+            <button kendoButton themeColor="success">Success (AE Green)</button>
+            <button kendoButton themeColor="error">Error (AE Red)</button>
+            <button kendoButton themeColor="warning">Warning (Camel Yellow)</button>
+            <button kendoButton themeColor="info">Info (Sea Blue)</button>
+          </div>
+
+          <div class="button-group">
+            <button kendoButton [fillMode]="'outline'" themeColor="primary">Outline primary</button>
+            <button kendoButton [fillMode]="'flat'" themeColor="secondary">Flat secondary</button>
+            <button kendoButton [disabled]="true">Disabled</button>
+          </div>
+        </section>
+      </ng-template>
+    </kendo-tabstrip-tab>
+
+    <kendo-tabstrip-tab title="Form inputs">
+      <ng-template kendoTabContent>
+        <section class="demo-section">
+          <h2>Form components</h2>
+          <p>Input fields with UAE Design System typography and spacing</p>
+
+          <form class="demo-form" (submit)="onSubmit()">
+            <div class="form-field">
+              <label for="name">Full name</label>
+              <kendo-textbox
+                id="name"
+                [value]="name()"
+                (valueChange)="onNameChange($event)"
+                placeholder="Enter your full name"
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email address</label>
+              <kendo-textbox
+                id="email"
+                [value]="email()"
+                (valueChange)="onEmailChange($event)"
+                placeholder="name@example.com"
+              />
+            </div>
+
+            <div class="form-actions">
+              <button kendoButton themeColor="primary" type="submit">Submit form</button>
+              <button kendoButton [fillMode]="'outline'" type="button">Cancel</button>
+            </div>
+          </form>
+        </section>
+      </ng-template>
+    </kendo-tabstrip-tab>
+
+    <kendo-tabstrip-tab title="Data grid">
+      <ng-template kendoTabContent>
+        <section class="demo-section">
+          <h2>Grid component</h2>
+          <p>Data grid with UAE Design System styling</p>
+
+          <kendo-grid [data]="products()" [pageable]="true" [pageSize]="5" [sortable]="true">
+            <kendo-grid-column field="id" title="ID" [width]="80" />
+            <kendo-grid-column field="name" title="Product name" />
+            <kendo-grid-column field="category" title="Category" />
+            <kendo-grid-column field="price" title="Price">
+              <ng-template kendoGridCellTemplate let-dataItem>
+                ${{ dataItem.price.toFixed(2) }}
+              </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="inStock" title="In stock">
+              <ng-template kendoGridCellTemplate let-dataItem>
+                <span [class.in-stock]="dataItem.inStock" [class.out-of-stock]="!dataItem.inStock">
+                  {{ dataItem.inStock ? 'Yes' : 'No' }}
+                </span>
+              </ng-template>
+            </kendo-grid-column>
+          </kendo-grid>
+        </section>
+      </ng-template>
+    </kendo-tabstrip-tab>
+  </kendo-tabstrip>
+
+  <footer class="demo-footer">
+    <h3>Design tokens applied</h3>
+    <ul>
+      <li><strong>Colors:</strong> AE Gold, Tech Blue, AE Green, AE Red, Camel Yellow, Sea Blue</li>
+      <li><strong>Typography:</strong> Roboto font family, UAE Design System scale (16px base)</li>
+      <li><strong>Spacing:</strong> UAE Design System spacing scale (2px increments up to 16px)</li>
+      <li><strong>Container:</strong> Responsive container with UAE breakpoints and margins</li>
+    </ul>
+  </footer>
+</div>

@@ -1,1 +1,139 @@
-/* You can add global styles to this file, and also import other style files */
+/* UAE Design System + Telerik Kendo UI Integration */
+
+// Import UAE Design System Tokens
+@import 'styles/uae-tokens';
+
+// Import Kendo Theme (must come first)
+@import '@progress/kendo-theme-default/dist/all.css';
+
+// Override Kendo CSS Custom Properties with UAE Design System
+:root {
+  // Primary Colors (AE Gold)
+  --kendo-color-primary: #{$ae-gold-500};
+  --kendo-color-primary-hover: #{darken($ae-gold-500, 8%)};
+  --kendo-color-primary-active: #{darken($ae-gold-500, 12%)};
+  --kendo-color-primary-subtle: #{lighten($ae-gold-500, 35%)};
+  --kendo-color-primary-subtle-hover: #{lighten($ae-gold-500, 30%)};
+  --kendo-color-primary-subtle-active: #{lighten($ae-gold-500, 25%)};
+  --kendo-color-on-primary: #ffffff;
+  --kendo-color-primary-on-surface: #{$ae-gold-500};
+
+  // Secondary Colors (Tech Blue)
+  --kendo-color-secondary: #{$tech-blue-500};
+  --kendo-color-secondary-hover: #{darken($tech-blue-500, 8%)};
+  --kendo-color-secondary-active: #{darken($tech-blue-500, 12%)};
+  --kendo-color-secondary-subtle: #{lighten($tech-blue-500, 35%)};
+  --kendo-color-secondary-subtle-hover: #{lighten($tech-blue-500, 30%)};
+  --kendo-color-secondary-subtle-active: #{lighten($tech-blue-500, 25%)};
+  --kendo-color-on-secondary: #ffffff;
+
+  // Tertiary Colors (AE Green)
+  --kendo-color-tertiary: #{$ae-green-500};
+  --kendo-color-tertiary-hover: #{darken($ae-green-500, 8%)};
+  --kendo-color-tertiary-active: #{darken($ae-green-500, 12%)};
+  --kendo-color-tertiary-subtle: #{lighten($ae-green-500, 35%)};
+  --kendo-color-on-tertiary: #ffffff;
+
+  // Success (AE Green)
+  --kendo-color-success: #{$ae-green-500};
+  --kendo-color-success-hover: #{darken($ae-green-500, 8%)};
+  --kendo-color-success-active: #{darken($ae-green-500, 12%)};
+  --kendo-color-on-success: #ffffff;
+
+  // Error (AE Red)
+  --kendo-color-error: #{$ae-red-500};
+  --kendo-color-error-hover: #{darken($ae-red-500, 8%)};
+  --kendo-color-error-active: #{darken($ae-red-500, 12%)};
+  --kendo-color-on-error: #ffffff;
+
+  // Warning (Camel Yellow)
+  --kendo-color-warning: #{$camel-yellow-500};
+  --kendo-color-warning-hover: #{darken($camel-yellow-500, 8%)};
+  --kendo-color-warning-active: #{darken($camel-yellow-500, 12%)};
+  --kendo-color-on-warning: #{$ae-black-950};
+
+  // Info (Sea Blue)
+  --kendo-color-info: #{$sea-blue-500};
+  --kendo-color-info-hover: #{darken($sea-blue-500, 8%)};
+  --kendo-color-info-active: #{darken($sea-blue-500, 12%)};
+  --kendo-color-on-info: #ffffff;
+
+  // Typography
+  --kendo-font-family: #{$font-family-primary};
+  --kendo-font-size: #{$font-size-base};
+  --kendo-font-size-lg: #{$font-size-lg};
+  --kendo-line-height: #{$line-height-body};
+
+  // Border Radius
+  --kendo-border-radius-sm: #{$border-radius-sm};
+  --kendo-border-radius-md: #{$border-radius-md};
+  --kendo-border-radius-lg: #{$border-radius-lg};
+}
+
+// Global Styles
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: $font-family-primary;
+  font-size: $font-size-base;
+  line-height: $line-height-body;
+  color: $ae-black-950;
+  background-color: $white;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Typography
+h1, h2, h3, h4, h5, h6 {
+  font-weight: $font-weight-extrabold;
+  line-height: $line-height-heading;
+  margin-top: 0;
+}
+
+h1 { font-size: $font-size-h1; }
+h2 { font-size: $font-size-h2; }
+h3 { font-size: $font-size-h3; }
+h4 { font-size: $font-size-h4; }
+h5 { font-size: $font-size-h5; }
+h6 { font-size: $font-size-h6; }
+
+p {
+  margin-top: 0;
+  margin-bottom: calc($font-size-base * 2);
+}
+
+// Container utility class matching UAE Design System specs
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $container-sm-margin;
+  padding-right: $container-sm-margin;
+
+  @media (min-width: $breakpoint-md) {
+    max-width: $container-md-width;
+    padding-left: $container-md-margin;
+    padding-right: $container-md-margin;
+  }
+
+  @media (min-width: $breakpoint-lg) {
+    max-width: $container-lg-width;
+    padding-left: $container-lg-margin;
+    padding-right: $container-lg-margin;
+  }
+
+  @media (min-width: $breakpoint-xl) {
+    max-width: $container-xl-width;
+    padding-left: $container-xl-margin;
+    padding-right: $container-xl-margin;
+  }
+
+  @media (min-width: $breakpoint-2xl) {
+    max-width: $container-2xl-width;
+    padding-left: $container-2xl-margin;
+    padding-right: $container-2xl-margin;
+  }
+}

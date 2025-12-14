@@ -1,0 +1,104 @@
+@import '../../styles/uae-tokens';
+
+.demo-header {
+  padding: $spacing-24 0;
+  border-bottom: 1px solid $neutral-200;
+  margin-bottom: $spacing-24;
+
+  h1 {
+    margin-bottom: $spacing-8;
+    color: $ae-gold-500;
+  }
+
+  p {
+    font-size: $font-size-lg;
+    color: $ae-black-500;
+    max-width: 800px;
+  }
+}
+
+.demo-section {
+  padding: $spacing-24 0;
+
+  h2 {
+    margin-bottom: $spacing-4;
+    color: $ae-black-950;
+  }
+
+  p {
+    margin-bottom: $spacing-16;
+    color: $ae-black-500;
+  }
+}
+
+.button-group {
+  display: flex;
+  gap: $spacing-8;
+  flex-wrap: wrap;
+  margin-bottom: $spacing-12;
+}
+
+.demo-form {
+  max-width: 600px;
+
+  .form-field {
+    margin-bottom: $spacing-12;
+
+    label {
+      display: block;
+      margin-bottom: $spacing-4;
+      font-weight: $font-weight-semibold;
+      color: $ae-black-950;
+      font-size: $font-size-sm;
+      text-transform: capitalize;
+    }
+
+    kendo-textbox {
+      width: 100%;
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    gap: $spacing-8;
+    margin-top: $spacing-16;
+  }
+}
+
+.in-stock {
+  color: $ae-green-500;
+  font-weight: $font-weight-semibold;
+}
+
+.out-of-stock {
+  color: $ae-red-500;
+  font-weight: $font-weight-semibold;
+}
+
+.demo-footer {
+  margin-top: $spacing-24;
+  padding: $spacing-24 0;
+  border-top: 1px solid $neutral-200;
+
+  h3 {
+    margin-bottom: $spacing-12;
+    color: $ae-black-950;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      padding: $spacing-6 0;
+      font-size: $font-size-base;
+      color: $ae-black-500;
+
+      strong {
+        color: $ae-black-950;
+        font-weight: $font-weight-semibold;
+      }
+    }
+  }
+}
